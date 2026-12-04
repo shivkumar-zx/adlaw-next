@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0F2537;
+  --color-navy-light: #1A3A54;
+  --color-navy-dark: #091824;
+
+  --color-teal: #0D7377;
+  --color-teal-light: #14919B;
+  --color-teal-soft: #E6F4F4;
+
+  --color-ambercta: #E06319;
+  --color-ambercta-hover: #C75310;
+  --color-ambercta-soft: #FDF0E8;
+
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), Inter, system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  background-color: #F8FAFC;
+  color: #0F2537;
+}
+
+h1, h2, h3, .font-legal {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.fade-in {
+  animation: fadeIn 0.22s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
