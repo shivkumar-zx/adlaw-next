@@ -35,38 +35,30 @@ export const CaseLaws: CollectionConfig = {
       name: "title",
       type: "text",
       required: true,
+      label: "Case Title / Regulatory Order",
       admin: {
-        description: "Full case name or regulatory advisory title.",
-      },
-    },
-    {
-      name: "slug",
-      type: "text",
-      unique: true,
-      label: "URL Slug (Auto-generated)",
-      admin: {
-        position: "sidebar",
-        placeholder: "Auto-generated from title",
-        description: "Used in /case-laws/<slug>. Leave blank to auto-generate.",
-      },
-    },
-    {
-      name: "citation",
-      type: "text",
-      required: true,
-      label: "Forum & Year / Citation",
-      admin: {
-        placeholder: "e.g. Supreme Court, 2026",
+        placeholder: "e.g., Indian Medical Association v. Union of India",
       },
     },
     {
       type: "row",
       fields: [
         {
+          name: "citation",
+          type: "text",
+          required: true,
+          label: "Citation / Year",
+          admin: {
+            width: "50%",
+            placeholder: "e.g., Supreme Court, 2024",
+          },
+        },
+        {
           name: "authority",
           type: "select",
           required: true,
-          defaultValue: "CCPA",
+          defaultValue: "Supreme Court",
+          label: "Forum / Authority",
           admin: { width: "50%" },
           options: [
             "Supreme Court",
@@ -77,11 +69,17 @@ export const CaseLaws: CollectionConfig = {
             "SEBI/RBI/FSSAI/MeitY",
           ],
         },
+      ],
+    },
+    {
+      type: "row",
+      fields: [
         {
           name: "status",
           type: "select",
           required: true,
-          defaultValue: "Regulatory Order",
+          defaultValue: "Binding Precedent",
+          label: "Status",
           admin: { width: "50%" },
           options: [
             "Binding Precedent",
@@ -89,6 +87,15 @@ export const CaseLaws: CollectionConfig = {
             "Advisory",
             "Under Appeal",
           ],
+        },
+        {
+          name: "penalty",
+          type: "text",
+          label: "Penalty / Direction",
+          admin: {
+            width: "50%",
+            placeholder: "e.g., INR 10 Lakh fine / Take-down order",
+          },
         },
       ],
     },
@@ -99,7 +106,24 @@ export const CaseLaws: CollectionConfig = {
       hasMany: true,
       label: "Linked Chapters",
       admin: {
-        description: "Pick one or more Chapters this case law applies to.",
+        description: "Pick one or more Chapters this case law applies to (Part · Ch # — Title).",
+      },
+    },
+    {
+      name: "holding",
+      type: "textarea",
+      required: true,
+      label: "Key Holding & Compliance Impact",
+      admin: {
+        placeholder: "Summarize the legal principle and operational impact...",
+      },
+    },
+    {
+      name: "notes",
+      type: "textarea",
+      label: "Editor Notes (Optional)",
+      admin: {
+        placeholder: "e.g., Updated post-MIB June 2024 directive",
       },
     },
     {
@@ -113,21 +137,15 @@ export const CaseLaws: CollectionConfig = {
       },
     },
     {
-      name: "penalty",
+      name: "slug",
       type: "text",
-      required: true,
-      label: "Key Penalty / Direction",
-    },
-    {
-      name: "holding",
-      type: "textarea",
-      required: true,
-      label: "Core Legal Holding",
-    },
-    {
-      name: "notes",
-      type: "textarea",
-      label: "Practical Notes",
+      unique: true,
+      label: "URL Slug (Auto-generated)",
+      admin: {
+        position: "sidebar",
+        placeholder: "Auto-generated from title",
+        description: "Used in /case-laws/<slug>. Leave blank to auto-generate.",
+      },
     },
     {
       name: "seoTitle",

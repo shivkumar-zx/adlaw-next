@@ -54,12 +54,14 @@ export default async function CaseLawDetailPage({ params }: Props) {
 
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-navy">{cl.title}</h1>
 
-        <div className="bg-ambercta-soft/70 border border-ambercta/20 rounded-xl p-4">
-          <div className="text-xs font-bold uppercase tracking-wider text-ambercta mb-1">
-            Key Penalty / Regulatory Direction
+        {cl.penalty && (
+          <div className="bg-ambercta-soft/70 border border-ambercta/20 rounded-xl p-4">
+            <div className="text-xs font-bold uppercase tracking-wider text-ambercta mb-1">
+              Key Penalty / Regulatory Direction
+            </div>
+            <p className="text-sm font-semibold text-navy">{cl.penalty}</p>
           </div>
-          <p className="text-sm font-semibold text-navy">{cl.penalty}</p>
-        </div>
+        )}
 
         <div>
           <h2 className="text-xs font-bold uppercase tracking-wider text-teal mb-2">

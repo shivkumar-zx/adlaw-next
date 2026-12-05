@@ -42,30 +42,10 @@ export const Articles: CollectionConfig = {
       name: "title",
       type: "text",
       required: true,
-    },
-    {
-      name: "slug",
-      type: "text",
-      unique: true,
-      label: "URL Slug (Auto-generated)",
+      label: "Article Title",
       admin: {
-        position: "sidebar",
-        placeholder: "Auto-generated from title",
-        description: "Used in /articles/<slug>. Leave blank to auto-generate.",
+        placeholder: "e.g., Compliance Blueprint for AI Voiceovers in 2026",
       },
-    },
-    {
-      name: "category",
-      type: "select",
-      required: true,
-      defaultValue: "AI & Tech",
-      options: [
-        "AI & Tech",
-        "Consumer Protection",
-        "Sector Deep-Dives",
-        "Influencer Economy",
-        "Policy Watch",
-      ],
     },
     {
       type: "row",
@@ -74,59 +54,53 @@ export const Articles: CollectionConfig = {
           name: "author",
           type: "text",
           required: true,
-          admin: { width: "40%" },
+          label: "Author Name",
+          admin: {
+            width: "50%",
+            placeholder: "e.g., Ananya Sharma",
+          },
         },
         {
           name: "role",
           type: "text",
           required: true,
-          label: "Author Role / Firm",
-          admin: { width: "40%" },
-        },
-        {
-          name: "readTime",
-          type: "text",
-          defaultValue: "4 min read",
-          admin: { width: "20%" },
+          label: "Organization / Role",
+          admin: {
+            width: "50%",
+            placeholder: "e.g., Legal Counsel, D2C Brand",
+          },
         },
       ],
-    },
-    {
-      name: "relatedChapter",
-      type: "relationship",
-      relationTo: "chapters",
-      label: "Linked Chapter",
-      admin: {
-        description: "Select the Chapter this article relates to.",
-      },
     },
     {
       type: "row",
       fields: [
         {
-          name: "publishedDate",
-          type: "text",
-          label: "Published Date (Auto-filled)",
-          admin: {
-            width: "50%",
-            placeholder: "e.g. Feb 18, 2026",
-          },
+          name: "category",
+          type: "select",
+          required: true,
+          defaultValue: "AI & Tech",
+          label: "Category",
+          admin: { width: "50%" },
+          options: [
+            "AI & Tech",
+            "Consumer Protection",
+            "Sector Deep-Dives",
+            "Influencer Economy",
+            "Policy Watch",
+          ],
         },
         {
-          name: "likes",
-          type: "number",
-          defaultValue: 0,
-          admin: { width: "50%" },
+          name: "relatedChapter",
+          type: "relationship",
+          relationTo: "chapters",
+          label: "Linked Chapter",
+          admin: {
+            width: "50%",
+            description: "Select the Chapter this article relates to.",
+          },
         },
       ],
-    },
-    {
-      name: "linkedChapter",
-      type: "number",
-      label: "Legacy Linked Chapter #",
-      admin: {
-        condition: (data) => Boolean(data?.linkedChapter),
-      },
     },
     {
       name: "featured",
@@ -140,13 +114,14 @@ export const Articles: CollectionConfig = {
       relationTo: "media",
       label: "Cover Image (Optional)",
       admin: {
-        description: "Shown at the top of the article card and article page.",
+        description: "Shown at the top of the article page.",
       },
     },
     {
       name: "excerpt",
       type: "textarea",
       required: true,
+      label: "Short Excerpt / Summary",
       admin: {
         description: "Short 1–2 sentence preview shown on the Blogs listing card.",
       },
@@ -154,7 +129,7 @@ export const Articles: CollectionConfig = {
     {
       name: "richBody",
       type: "richText",
-      label: "Article Content (Rich Text Editor)",
+      label: "Article Body (Rich Text Editor)",
       admin: {
         description: "Format headings, bold, lists, and links. Overrides Plain Text Body if filled.",
       },
@@ -162,9 +137,10 @@ export const Articles: CollectionConfig = {
     {
       name: "body",
       type: "textarea",
-      label: "Plain Text Body (Fallback / Quick Submit)",
+      label: "Article Body (Plain Text Fallback)",
       admin: {
-        description: "Used for quick submissions or if Rich Text Editor above is empty.",
+        placeholder: "Write your analysis, takeaways, and compliance tips...",
+        description: "Used if Rich Text Editor above is empty.",
       },
     },
     {
@@ -174,12 +150,60 @@ export const Articles: CollectionConfig = {
       label: "Downloadable PDF Brief (Optional)",
     },
     {
+      type: "row",
+      fields: [
+        {
+          name: "publishedDate",
+          type: "text",
+          label: "Published Date (Auto-filled)",
+          admin: {
+            width: "34%",
+            placeholder: "e.g., Feb 18, 2026",
+          },
+        },
+        {
+          name: "readTime",
+          type: "text",
+          defaultValue: "4 min read",
+          label: "Read Time",
+          admin: { width: "33%" },
+        },
+        {
+          name: "likes",
+          type: "number",
+          defaultValue: 0,
+          label: "Likes / Helpful Count",
+          admin: { width: "33%" },
+        },
+      ],
+    },
+    {
+      name: "linkedChapter",
+      type: "number",
+      label: "Legacy Linked Chapter #",
+      admin: {
+        condition: (data) => Boolean(data?.linkedChapter),
+      },
+    },
+    {
       name: "comments",
       type: "array",
+      label: "Reader Commentary",
       fields: [
         { name: "author", type: "text", required: true },
         { name: "text", type: "textarea", required: true },
       ],
+    },
+    {
+      name: "slug",
+      type: "text",
+      unique: true,
+      label: "URL Slug (Auto-generated)",
+      admin: {
+        position: "sidebar",
+        placeholder: "Auto-generated from title",
+        description: "Used in /articles/<slug>. Leave blank to auto-generate.",
+      },
     },
     {
       name: "seoTitle",

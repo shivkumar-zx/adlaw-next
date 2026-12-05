@@ -25,7 +25,7 @@ interface CaseLawLite {
   citation: string;
   authority: string;
   status: string;
-  penalty: string;
+  penalty?: string | null;
   holding: string;
   notes?: string | null;
   linkedChapters?: (number | string | { id: number | string })[] | null;

@@ -10,7 +10,7 @@ interface CaseLawDoc {
   citation: string;
   authority: string;
   status: string;
-  penalty: string;
+  penalty?: string | null;
   holding: string;
   notes?: string | null;
   chapterNumbers?: unknown;
@@ -45,7 +45,7 @@ export function CaseLawTrackerClient({
       !(
         cl.title.toLowerCase().includes(q) ||
         cl.holding.toLowerCase().includes(q) ||
-        cl.penalty.toLowerCase().includes(q) ||
+        (cl.penalty || "").toLowerCase().includes(q) ||
         cl.citation.toLowerCase().includes(q)
       )
     ) {
