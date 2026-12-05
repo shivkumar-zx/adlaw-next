@@ -808,6 +808,20 @@ export async function seedDatabase(payload: Payload) {
     !currentSettings?.checklistItems?.length;
 
   if (existing.totalDocs > 0) {
+    // Backfill displayLabel on existing chapters so relationship dropdowns show Part + Ch # + Title
+    const allChs = await payload.find({ collection: "chapters", limit: 100 });
+    for (const ch of allChs.docs) {
+      if (!ch.displayLabel && ch.title) {
+        await payload.update({
+          collection: "chapters",
+          id: ch.id,
+          data: {
+            displayLabel: `${ch.part ? `${ch.part} · ` : ""}Ch ${String(ch.num).padStart(2, "0")} — ${ch.title}`,
+          },
+        });
+      }
+    }
+
     if (needsExtendedSettings) {
       await payload.updateGlobal({
         slug: "site-settings",

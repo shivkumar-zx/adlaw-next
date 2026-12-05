@@ -6,7 +6,7 @@ export const Chapters: CollectionConfig = {
   slug: "chapters",
   defaultSort: "num",
   admin: {
-    useAsTitle: "title",
+    useAsTitle: "displayLabel",
     defaultColumns: ["num", "title", "part", "slug"],
     group: "Compendium Content",
     description:
@@ -42,11 +42,28 @@ export const Chapters: CollectionConfig = {
           data.slug = toSlug(String(data.slug));
         }
 
+        // Compute readable dropdown label showing Part + Chapter Number + Title
+        if (data.title) {
+          const partText = data.part ? `${data.part} · ` : "";
+          const numText =
+            data.num !== undefined && data.num !== null && data.num !== ""
+              ? `Ch ${String(data.num).padStart(2, "0")} — `
+              : "";
+          data.displayLabel = `${partText}${numText}${data.title}`;
+        }
+
         return data;
       },
     ],
   },
   fields: [
+    {
+      name: "displayLabel",
+      type: "text",
+      admin: {
+        hidden: true,
+      },
+    },
     {
       name: "title",
       type: "text",
