@@ -120,7 +120,13 @@ export function ToolkitClient({
                     className="mt-1 accent-teal h-4 w-4 shrink-0"
                   />
                   <div>
-                    <div className="text-sm font-bold text-navy">{item.title}</div>
+                    <div
+                      className={`text-sm font-bold ${
+                        isChecked ? "text-teal line-through" : "text-navy"
+                      }`}
+                    >
+                      {item.title}
+                    </div>
                     <div className="text-xs text-slate-600 mt-0.5">{item.desc}</div>
                   </div>
                 </label>
@@ -183,12 +189,35 @@ export function ToolkitClient({
             </div>
 
             {medium === "av" && (
-              <div className="bg-ambercta-soft border border-ambercta/20 p-3 rounded-lg text-xs text-navy space-y-1">
-                <div className="font-bold text-ambercta">
-                  Minimum AV Hold Duration: {holdSeconds} seconds
+              <div className="space-y-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-white p-3 rounded-lg border border-slate-200">
+                    <div className="text-[11px] text-slate-500 font-semibold">
+                      Min On-Screen Hold
+                    </div>
+                    <div className="text-xl font-bold text-ambercta">{holdSeconds} sec</div>
+                    <div className="text-[10px] text-slate-400">
+                      ({wordCount}w &divide; 5 + {recognition}s rec.)
+                    </div>
+                  </div>
+                  <div className="bg-white p-3 rounded-lg border border-slate-200">
+                    <div className="text-[11px] text-slate-500 font-semibold">
+                      Single-Frame Check
+                    </div>
+                    <div
+                      className={`text-sm font-bold mt-1 ${
+                        estLines <= 2 ? "text-teal" : "text-ambercta"
+                      }`}
+                    >
+                      {estLines <= 2 ? "Pass (≤2 lines)" : "Warning (>2 lines)"}
+                    </div>
+                    <div className="text-[10px] text-slate-400">
+                      Min 4s/line &middot; Max 1/frame
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  Formula: ({wordCount} words &divide; 5) + {recognition}s recognition. Est. {estLines} line(s) (max 2 lines per frame, &ge;4s/line).
+                <div className="text-xs text-slate-600">
+                  <strong>Required Text Height:</strong> SD 14px &middot; HD 26px &middot; 4K 57px. Must sync with Voice-Over and avoid italics/fade-in.
                 </div>
               </div>
             )}
