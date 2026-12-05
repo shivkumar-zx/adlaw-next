@@ -348,17 +348,9 @@ export function CompendiumReader({
 
           {subtab === "cases" && (
             <div className="space-y-4 fade-in">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
-                <div className="text-xs text-slate-600">
-                  Keep Chapter {String(activeChapter.num).padStart(2, "0")} up to date with new
-                  judgments, CCPA orders, or sectoral advisories.
-                </div>
-                <Link
-                  href="/case-laws?add=1"
-                  className="px-4 py-2 rounded-xl bg-ambercta hover:bg-ambercta-hover text-white text-xs font-semibold shrink-0 text-center"
-                >
-                  + Add / Update Case Law for Ch {String(activeChapter.num).padStart(2, "0")}
-                </Link>
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs text-slate-600">
+                Jurisprudence, CCPA orders, and sectoral advisories linked to Chapter{" "}
+                {String(activeChapter.num).padStart(2, "0")}.
               </div>
 
               {linkedCases.length === 0 ? (

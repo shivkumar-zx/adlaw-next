@@ -13,7 +13,7 @@ export const Articles: CollectionConfig = {
   },
   access: {
     read: () => true,
-    create: () => true,
+    create: isStaff,
     update: isStaff,
     delete: isAdmin,
   },

@@ -51,10 +51,10 @@ export default async function HomePage() {
                   Launch Compliance Toolkit
                 </Link>
                 <Link
-                  href="/case-laws?add=1"
+                  href="/case-laws"
                   className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all"
                 >
-                  + Log a Case Law Update
+                  Browse Case Law Tracker
                 </Link>
               </div>
             </div>
