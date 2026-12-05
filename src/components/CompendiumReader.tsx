@@ -404,6 +404,31 @@ export function CompendiumReader({
                         Editor Note: {cl.notes}
                       </div>
                     )}
+
+                    {(() => {
+                      const relIds = new Set((cl.linkedChapters || []).map(extractId).filter(Boolean));
+                      const nums = Array.isArray(cl.chapterNumbers) ? cl.chapterNumbers : [];
+                      const linkedChs = chapters.filter(
+                        (c) => relIds.has(String(c.id)) || nums.includes(c.num)
+                      );
+                      if (linkedChs.length === 0) return null;
+                      return (
+                        <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
+                          <span className="text-[11px] font-semibold text-slate-400 mr-1">
+                            Linked Chapters:
+                          </span>
+                          {linkedChs.map((c) => (
+                            <Link
+                              key={c.slug}
+                              href={`/compendium/${c.slug}`}
+                              className="px-2 py-0.5 rounded bg-slate-100 hover:bg-navy hover:text-white text-[11px] font-semibold text-navy transition-colors"
+                            >
+                              Ch {String(c.num).padStart(2, "0")}
+                            </Link>
+                          ))}
+                        </div>
+                      );
+                    })()}
                   </div>
                 ))
               )}
