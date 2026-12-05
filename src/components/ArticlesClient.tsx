@@ -133,67 +133,84 @@ export function ArticlesClient({
         ))}
       </div>
 
-      {/* Articles Grid */}
-      <div className="grid md:grid-cols-2 gap-6">
-        {filtered.map((art) => {
-          const ch = chapters.find((c) => c.num === art.linkedChapter);
-          return (
-            <article
-              key={art.id}
-              className={`bg-white rounded-2xl border p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between ${
-                art.featured ? "md:col-span-2 border-ambercta/40 bg-ambercta-soft/20" : "border-slate-200"
-              }`}
-            >
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  {art.featured && (
+      {/* Articles Container: Dark Navy Lead Card + 3-Column Grid */}
+      {filtered.length === 0 ? (
+        <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+          No articles in this category yet.
+        </div>
+      ) : (
+        <div className="space-y-6">
+          {(() => {
+            const [lead, ...rest] = filtered;
+            const leadCh = chapters.find((c) => c.num === lead.linkedChapter);
+            return (
+              <>
+                <Link
+                  href={`/articles/${lead.slug}`}
+                  className="block bg-gradient-to-r from-navy to-navy-light text-white rounded-2xl p-6 sm:p-8 shadow-md hover:shadow-lg transition-all"
+                >
+                  <div className="flex flex-wrap items-center gap-2 text-xs mb-3">
                     <span className="px-2.5 py-0.5 rounded-full bg-ambercta text-white font-bold">
-                      Featured Brief
+                      {lead.category}
                     </span>
-                  )}
-                  <span className="px-2.5 py-0.5 rounded-full bg-teal-soft text-teal font-semibold">
-                    {art.category}
-                  </span>
-                  <span className="text-slate-500">
-                    {art.publishedDate} &middot; {art.readTime || "4 min read"}
-                  </span>
-                </div>
-
-                <Link href={`/articles/${art.slug}`} className="block group">
-                  <h2 className="font-serif font-bold text-xl sm:text-2xl text-navy group-hover:text-ambercta transition-colors">
-                    {art.title}
+                    <span className="text-slate-300">
+                      {lead.publishedDate} &middot; {lead.readTime || "5 min read"}
+                    </span>
+                    {leadCh && (
+                      <span className="text-teal-200 font-semibold">
+                        Linked: Ch {String(leadCh.num).padStart(2, "0")}
+                      </span>
+                    )}
+                  </div>
+                  <h2 className="font-serif font-bold text-2xl sm:text-3xl leading-snug text-white">
+                    {lead.title}
                   </h2>
+                  <p className="text-sm text-slate-300 mt-3 max-w-3xl leading-relaxed">
+                    {lead.excerpt}
+                  </p>
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+                    <span>
+                      By <strong className="text-white">{lead.author}</strong> &middot; {lead.role}
+                    </span>
+                    <span className="text-amber-300 font-bold">Read Full Article &rarr;</span>
+                  </div>
                 </Link>
 
-                <p className="text-sm text-slate-600 leading-relaxed">{art.excerpt}</p>
-              </div>
-
-              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div>
-                  <span className="font-bold text-navy">{art.author}</span>
-                  <span className="text-slate-500"> &middot; {art.role}</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  {ch && (
-                    <Link
-                      href={`/compendium/${ch.slug}`}
-                      className="px-2 py-0.5 rounded bg-slate-100 text-navy font-semibold hover:bg-navy hover:text-white transition-colors"
-                    >
-                      Ch {String(ch.num).padStart(2, "0")}
-                    </Link>
-                  )}
-                  <Link
-                    href={`/articles/${art.slug}`}
-                    className="font-bold text-ambercta hover:underline"
-                  >
-                    Read Article &rarr;
-                  </Link>
-                </div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+                {rest.length > 0 && (
+                  <div className="grid md:grid-cols-3 gap-5">
+                    {rest.map((art) => (
+                      <Link
+                        key={art.id}
+                        href={`/articles/${art.slug}`}
+                        className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between text-[11px] mb-2">
+                            <span className="px-2 py-0.5 rounded-full bg-teal-soft text-teal font-bold">
+                              {art.category}
+                            </span>
+                            <span className="text-slate-400">{art.readTime || "4 min read"}</span>
+                          </div>
+                          <h3 className="font-serif font-bold text-lg text-navy leading-snug">
+                            {art.title}
+                          </h3>
+                          <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                            {art.excerpt}
+                          </p>
+                        </div>
+                        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                          <span className="font-semibold text-navy">{art.author}</span>
+                          <span className="text-ambercta font-bold">Read &rarr;</span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </>
+            );
+          })()}
+        </div>
+      )}
 
       {/* Write Article Modal */}
       {modalOpen && (

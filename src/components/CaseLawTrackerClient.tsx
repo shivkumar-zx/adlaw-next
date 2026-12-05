@@ -231,12 +231,22 @@ export function CaseLawTrackerClient({
                   </h2>
                 </Link>
 
-                <p className="text-sm text-slate-600 leading-relaxed">{cl.holding}</p>
+                <p className="text-sm text-slate-700 leading-relaxed">{cl.holding}</p>
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
-                  <div className="font-semibold text-ambercta">
-                    Penalty / Direction: <span className="text-navy font-medium">{cl.penalty}</span>
+                {cl.penalty && (
+                  <div className="text-xs font-semibold text-ambercta bg-ambercta-soft px-3 py-1.5 rounded-lg inline-block">
+                    Order / Impact: {cl.penalty}
                   </div>
+                )}
+
+                {cl.notes && (
+                  <div className="text-xs text-slate-500 italic">Editor Note: {cl.notes}</div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+                  <span className="text-[11px] font-semibold text-slate-400">
+                    Click title or link to view full precedent
+                  </span>
                   <Link
                     href={`/case-laws/${cl.slug}`}
                     className="font-bold text-teal hover:underline shrink-0"

@@ -246,42 +246,50 @@ export function CompendiumReader({
               </div>
 
               <div>
-                <h2 className="text-xs font-bold uppercase tracking-wider text-teal mb-2">
-                  Core Legal Mandates &amp; Guardrails
+                <h2 className="font-serif font-bold text-lg text-navy mb-3">
+                  Key Mandates &amp; Prohibitions
                 </h2>
-                <ul className="space-y-2.5">
+                <div className="grid sm:grid-cols-2 gap-3">
                   {(activeChapter.mandates || []).map((m, idx) => (
-                    <li
+                    <div
                       key={idx}
-                      className="flex items-start gap-2.5 text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70"
+                      className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed flex items-start gap-2.5"
                     >
-                      <span className="w-5 h-5 rounded-full bg-teal text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                        {idx + 1}
-                      </span>
+                      <span className="mt-1.5 w-2 h-2 rounded-full bg-teal shrink-0" />
                       <span>{m.point}</span>
-                    </li>
+                    </div>
                   ))}
-                </ul>
+                </div>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-4">
-                <div className="bg-ambercta-soft/70 border border-ambercta/20 rounded-xl p-4">
-                  <div className="text-xs font-bold uppercase tracking-wider text-ambercta mb-1.5">
-                    Penalties &amp; Enforcement
-                  </div>
-                  <p className="text-xs sm:text-sm text-navy leading-relaxed">
-                    {activeChapter.penalties}
-                  </p>
+              <div className="p-5 rounded-xl bg-ambercta-soft border border-ambercta/30">
+                <div className="text-xs font-bold uppercase tracking-wider text-ambercta mb-1">
+                  Penalties &amp; Enforcement
                 </div>
-                <div className="bg-teal-soft/70 border border-teal/20 rounded-xl p-4">
-                  <div className="text-xs font-bold uppercase tracking-wider text-teal mb-1.5">
-                    Practical Illustration / Precedent
-                  </div>
-                  <p className="text-xs sm:text-sm text-navy leading-relaxed">
-                    {activeChapter.illustration}
-                  </p>
-                </div>
+                <p className="text-sm text-navy leading-relaxed font-medium">
+                  {activeChapter.penalties}
+                </p>
               </div>
+
+              <div className="p-5 rounded-xl bg-teal-soft/70 border border-teal/20">
+                <div className="text-xs font-bold uppercase tracking-wider text-teal mb-1">
+                  Real-World Illustration
+                </div>
+                <p className="text-sm text-slate-800 leading-relaxed">
+                  {activeChapter.illustration}
+                </p>
+              </div>
+
+              {activeChapter.num === 22 && (
+                <div className="pt-2">
+                  <Link
+                    href="/toolkit"
+                    className="inline-block px-5 py-3 rounded-xl bg-ambercta hover:bg-ambercta-hover text-white font-semibold text-sm shadow-sm"
+                  >
+                    Open Interactive Compliance Toolkit &amp; Calculator &rarr;
+                  </Link>
+                </div>
+              )}
             </div>
           )}
 
