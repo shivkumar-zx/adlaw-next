@@ -135,6 +135,15 @@ export const Articles: CollectionConfig = {
       label: "Featured Lead Article (Highlights at top of Blogs)",
     },
     {
+      name: "coverImage",
+      type: "upload",
+      relationTo: "media",
+      label: "Cover Image (Optional)",
+      admin: {
+        description: "Shown at the top of the article card and article page.",
+      },
+    },
+    {
       name: "excerpt",
       type: "textarea",
       required: true,
@@ -143,12 +152,26 @@ export const Articles: CollectionConfig = {
       },
     },
     {
+      name: "richBody",
+      type: "richText",
+      label: "Article Content (Rich Text Editor)",
+      admin: {
+        description: "Format headings, bold, lists, and links. Overrides Plain Text Body if filled.",
+      },
+    },
+    {
       name: "body",
       type: "textarea",
-      required: true,
+      label: "Plain Text Body (Fallback / Quick Submit)",
       admin: {
-        description: "Full article text.",
+        description: "Used for quick submissions or if Rich Text Editor above is empty.",
       },
+    },
+    {
+      name: "attachment",
+      type: "upload",
+      relationTo: "media",
+      label: "Downloadable PDF Brief (Optional)",
     },
     {
       name: "comments",

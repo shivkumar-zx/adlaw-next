@@ -4,21 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-interface ArticleDoc {
-  id: number | string;
-  slug: string;
-  title: string;
-  author: string;
-  role: string;
-  category: string;
-  publishedDate: string;
-  readTime?: string | null;
-  linkedChapter?: number | null;
-  featured?: boolean | null;
-  likes?: number | null;
-  excerpt: string;
-  body: string;
-}
+import type { ArticleDoc } from "@/lib/types";
 
 interface ChapterLite {
   num: number;

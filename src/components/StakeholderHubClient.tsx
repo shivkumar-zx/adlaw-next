@@ -55,6 +55,7 @@ export function StakeholderHubClient({
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [posting, setPosting] = useState(false);
+  const [forumSubmitted, setForumSubmitted] = useState(false);
 
   // Feedback form
   const [fbName, setFbName] = useState("");
@@ -66,6 +67,7 @@ export function StakeholderHubClient({
   async function submitQuestion(e: React.FormEvent) {
     e.preventDefault();
     setPosting(true);
+    setForumSubmitted(false);
     try {
       const res = await fetch("/api/forum-threads", {
         method: "POST",
@@ -82,7 +84,11 @@ export function StakeholderHubClient({
       });
       if (res.ok) {
         const data = await res.json();
-        setThreads([data.doc, ...threads]);
+        if (data.doc?.status === "published") {
+          setThreads([data.doc, ...threads]);
+        } else {
+          setForumSubmitted(true);
+        }
         setAuthor("");
         setTitle("");
         setBody("");
@@ -255,7 +261,14 @@ export function StakeholderHubClient({
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
                 />
               </div>
-              <div className="md:col-span-12 flex justify-end">
+              <div className="md:col-span-12 flex flex-wrap items-center justify-between gap-3">
+                {forumSubmitted ? (
+                  <div className="text-xs font-semibold text-teal bg-teal-soft px-3 py-2 rounded-xl">
+                    Question submitted for moderator review! It will appear once approved in /admin.
+                  </div>
+                ) : (
+                  <span />
+                )}
                 <button
                   type="submit"
                   disabled={posting}

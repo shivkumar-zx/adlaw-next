@@ -62,6 +62,7 @@ export async function getAllArticles(): Promise<ArticleDoc[]> {
     collection: "articles",
     sort: "-featured,-createdAt",
     limit: 200,
+    depth: 1,
   });
   return res.docs as unknown as ArticleDoc[];
 }
@@ -73,6 +74,7 @@ export async function getArticleBySlug(slug: string): Promise<ArticleDoc | null>
     collection: "articles",
     where: { slug: { equals: decoded } },
     limit: 1,
+    depth: 1,
   });
   return (res.docs[0] as unknown as ArticleDoc) || null;
 }
@@ -81,6 +83,12 @@ export async function getForumThreads(): Promise<ForumThreadDoc[]> {
   const payload = await getPayloadClient();
   const res = await payload.find({
     collection: "forum-threads",
+    where: {
+      or: [
+        { status: { equals: "published" } },
+        { status: { exists: false } },
+      ],
+    },
     sort: "-createdAt",
     limit: 100,
   });
@@ -111,6 +119,7 @@ export async function getSiteSettings(): Promise<SiteSettingsDoc> {
   const payload = await getPayloadClient();
   const res = await payload.findGlobal({
     slug: "site-settings",
+    depth: 1,
   });
   return res as unknown as SiteSettingsDoc;
 }

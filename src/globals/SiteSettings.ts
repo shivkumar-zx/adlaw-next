@@ -193,6 +193,27 @@ export const SiteSettings: GlobalConfig = {
             },
           ],
         },
+        {
+          label: "SEO & Footer",
+          fields: [
+            {
+              name: "ogImage",
+              type: "upload",
+              relationTo: "media",
+              label: "Default Social Share (OG) Image",
+              admin: {
+                description: "Recommended 1200×630px image for LinkedIn, X, and WhatsApp previews.",
+              },
+            },
+            {
+              name: "footerDisclaimer",
+              type: "text",
+              defaultValue:
+                "For informational purposes only; does not constitute formal legal advice.",
+              label: "Footer Legal Disclaimer",
+            },
+          ],
+        },
       ],
     },
   ],

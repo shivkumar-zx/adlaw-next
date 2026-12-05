@@ -1,18 +1,50 @@
 import type { CollectionConfig } from "payload";
+import { isAdmin, isAdminOrEditor } from "../lib/access";
 
 export const ForumThreads: CollectionConfig = {
   slug: "forum-threads",
   admin: {
     useAsTitle: "title",
-    defaultColumns: ["title", "persona", "author", "chapterNum", "upvotes"],
+    defaultColumns: ["title", "status", "persona", "author", "chapterNum", "upvotes"],
     group: "Stakeholder Hub",
+    description:
+      "Moderate community Q&A threads. Public submissions start as Pending until approved (set Status to Published).",
   },
   access: {
     read: () => true,
     create: () => true,
     update: () => true,
+    delete: isAdmin,
+  },
+  hooks: {
+    beforeValidate: [
+      ({ data, req, operation }) => {
+        if (!data) return data;
+        if (operation === "create" && !data.status) {
+          data.status = req.user ? "published" : "pending";
+        }
+        return data;
+      },
+    ],
   },
   fields: [
+    {
+      name: "status",
+      type: "select",
+      required: true,
+      defaultValue: "published",
+      admin: {
+        position: "sidebar",
+        description: "Only Published threads appear on the public Stakeholder Hub.",
+      },
+      access: {
+        update: ({ req: { user } }) => Boolean(user && (user.role === "admin" || user.role === "editor")),
+      },
+      options: [
+        { label: "Published (Visible)", value: "published" },
+        { label: "Pending Review", value: "pending" },
+      ],
+    },
     {
       type: "row",
       fields: [

@@ -31,6 +31,13 @@ export interface CaseLawDoc {
   seoDescription?: string | null;
 }
 
+export interface MediaDoc {
+  id: number | string;
+  url?: string | null;
+  alt?: string | null;
+  filename?: string | null;
+}
+
 export interface ArticleDoc {
   id: number | string;
   slug: string;
@@ -44,8 +51,11 @@ export interface ArticleDoc {
   linkedChapter?: number | null;
   featured?: boolean | null;
   likes?: number | null;
+  coverImage?: MediaDoc | number | string | null;
   excerpt: string;
-  body: string;
+  richBody?: unknown;
+  body?: string | null;
+  attachment?: MediaDoc | number | string | null;
   comments?: { author: string; text: string }[] | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
@@ -53,6 +63,7 @@ export interface ArticleDoc {
 
 export interface ForumThreadDoc {
   id: number | string;
+  status?: "published" | "pending" | null;
   persona: string;
   author: string;
   chapterNum?: number | null;
@@ -125,4 +136,6 @@ export interface SiteSettingsDoc {
   directoryOffices?: string | null;
   checklistItems?: ChecklistItemSetting[] | null;
   technicalMinimums?: TechnicalMinimumSetting[] | null;
+  ogImage?: MediaDoc | number | string | null;
+  footerDisclaimer?: string | null;
 }
