@@ -120,6 +120,8 @@ export default async function HomePage() {
 
       <ArchitectureAndForewords
         chapters={chapters.map((c) => ({ num: c.num, slug: c.slug, title: c.title }))}
+        layers={settings.architectureLayers || []}
+        forewords={settings.forewords || []}
       />
     </section>
   );

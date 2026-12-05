@@ -656,9 +656,185 @@ const SEED_POLL = [
   { order: 5, label: "DPDPA 2023 Children’s Data & Targeted Ads", votes: 27 },
 ];
 
+const SEED_TEAM = [
+  { order: 1, name: "Tanu Banerjee", organization: "Khaitan & Co", role: "Partner · Technology, Media & Telecom", email: "tanu.banerjee@khaitanco.com", highlight: false },
+  { order: 2, name: "Ishan Johri", organization: "Khaitan & Co", role: "Partner · Technology, Media & Telecom", email: "ishan.johri@khaitanco.com", highlight: false },
+  { order: 3, name: "Akriti Sirsalewala", organization: "Khaitan & Co", role: "Senior Associate · TMT", email: "akriti.sirsalewala@khaitanco.com", highlight: false },
+  { order: 4, name: "Sankalp Jain", organization: "Khaitan & Co", role: "Associate · TMT", email: "sankalp.jain@khaitanco.com", highlight: false },
+  { order: 5, name: "Pulkit Khare", organization: "Khaitan & Co", role: "Associate · TMT", email: "pulkit.khare@khaitanco.com", highlight: false },
+  {
+    order: 6,
+    name: "ASCI Secretariat & Advisory",
+    organization: "ASCI",
+    role: "Self-Regulation & Pre-Production Review",
+    email: "www.ascionline.in",
+    highlight: true,
+    bioNote: "File consumer complaints or seek ASCI pre-production ad advisory services at www.ascionline.in.",
+  },
+];
+
+const SEED_ARCH_LAYERS = [
+  {
+    layerNumber: "01",
+    title: "Layer 1: Sector-Specific Regulation",
+    subtitle: "Product & Industry Verticals",
+    chapterRangeBadge: "Ch 08 – 17",
+    badgeLabel: "Layer 1 · Sector-Specific",
+    detailTitle: "Product & Industry Verticals",
+    detailDescription:
+      "Determines what claims are allowed or banned for your specific product category (e.g., DMRA/FSSAI for health drinks, PROGA 2025 for gaming, SEBI/RBI for BFSI, CCPA for coaching).",
+    exampleTrigger:
+      "Example Trigger: A health drink ad claiming 'cures diabetes' violates DMRA 1954 & FSSAI Claims Regulations immediately.",
+    tags: [
+      { label: "Health & Wellness (DMRA/DCA)" },
+      { label: "Food & Nutrition (FSSAI)" },
+      { label: "BFSI (SEBI/RBI/IRDAI)" },
+      { label: "Education & Coaching" },
+      { label: "Online Gaming (PROGA)" },
+      { label: "Green Claims" },
+    ],
+    chapterNumbers: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+  },
+  {
+    layerNumber: "02",
+    title: "Layer 2: Medium-Specific Regulation",
+    subtitle: "Distribution Channels & Platforms",
+    chapterRangeBadge: "Ch 03 – 07",
+    badgeLabel: "Layer 2 · Medium-Specific",
+    detailTitle: "Distribution Channels & Platforms",
+    detailDescription:
+      "Governs formatting, disclosures, and platform liability based on where the ad runs—Cable TV Rules (12 min/hr cap), IT Rules & Feb 2026 SGI AI Rules on social media, PCI print rules, or municipal OOH/DOOH permits.",
+    exampleTrigger:
+      "Example Trigger: Running that same health drink ad as an AI-generated Instagram Reel triggers MeitY SGI labelling & metadata mandates.",
+    tags: [
+      { label: "Television (Cable TV Rules)" },
+      { label: "Social Media (IT Act & SGI 2026)" },
+      { label: "Digital Media & OTT" },
+      { label: "Print (PCI Norms & ROPA)" },
+      { label: "OOH & DOOH Municipal Rules" },
+    ],
+    chapterNumbers: [3, 4, 5, 6, 7],
+  },
+  {
+    layerNumber: "03",
+    title: "Layer 3: Frameworks of General Applicability",
+    subtitle: "Horizontal Laws & Self-Regulation",
+    chapterRangeBadge: "Ch 01 – 02, 18 – 21",
+    badgeLabel: "Layer 3 · Horizontal Frameworks",
+    detailTitle: "General Applicability & Self-Regulation",
+    detailDescription:
+      "Applies across every ad regardless of medium or sector: Consumer Protection Act 2019 (CCPA fines up to ₹50L), ASCI Code, DPDPA 2023 (children's data), Celebrity/Influencer rules, Dark Patterns, and IP.",
+    exampleTrigger:
+      "Example Trigger: Using a celebrity endorser without material-connection disclosure or targeting minors triggers CCPA + DPDPA penalties.",
+    tags: [
+      { label: "Consumer Protection Act 2019 (CCPA)" },
+      { label: "ASCI Self-Regulatory Code" },
+      { label: "DPDPA 2023 (Data & Children)" },
+      { label: "Competition Act 2002" },
+      { label: "IP Laws (Copyright & Trademarks)" },
+    ],
+    chapterNumbers: [1, 2, 18, 19, 20, 21],
+  },
+];
+
+const SEED_FOREWORDS = [
+  {
+    initials: "MK",
+    name: "Manisha Kapoor",
+    role: "CEO & Secretary General, ASCI",
+    accentColor: "navy" as const,
+    quote:
+      "“As boundaries between content, commerce, and communication blur, the responsibility to maintain a fair and transparent marketplace has never been more significant. Through this resource, ASCI aims to demystify regulatory requirements and highlight best practices—empowering brands to reduce legal risks and focus on innovation.”",
+    fullParagraphs: [
+      {
+        text: "As boundaries between content, commerce, and communication blur, the responsibility to maintain a fair and transparent marketplace has never been more significant.",
+      },
+      {
+        text: "Through this living digital compendium developed in partnership with Khaitan & Co, ASCI aims to demystify multi-layered regulatory requirements and highlight practical best practices—empowering brands, agencies, and creators to reduce legal risks and focus on responsible innovation.",
+      },
+    ],
+  },
+  {
+    initials: "TB",
+    name: "Tanu Banerjee",
+    role: "Partner, Technology, Media & Telecom, Khaitan & Co",
+    accentColor: "teal" as const,
+    quote:
+      "“The legal guardrails governing advertising are no longer a 'back-end' consideration; they are central to brand strategy, consumer trust, and sustainable growth. Our shared intent is to move the needle from reactive legal troubleshooting to a culture of 'compliance by design'.”",
+    fullParagraphs: [
+      {
+        text: "The legal guardrails governing advertising are no longer a 'back-end' consideration; they are central to brand strategy, consumer trust, and sustainable growth.",
+      },
+      {
+        text: "Our shared intent with The AdLaw Compendium is to move the needle from reactive legal troubleshooting to a culture of 'compliance by design'—equipping marketing and legal teams with actionable playbooks across all 22 chapters.",
+      },
+    ],
+  },
+];
+
+const SEED_CHECKLIST = [
+  { title: "1. Classification of Claim (Fact vs. Puffery)", desc: "Identify consumer takeaway; treat all objectively ascertainable performance, price, or efficacy claims as requiring substantiation." },
+  { title: "2. Prepare Evidence Prior to Publication", desc: "Ensure supporting data exists BEFORE launch and matches exact product version, geography, and usage conditions." },
+  { title: "3. Check Evidence Fit & Quality", desc: "Verify data is current, comparable, and statistically robust; avoid broad claims from weak or outdated studies." },
+  { title: "4. Superlatives, Comparative & Ranking Claims", desc: 'For "Best", "No.1", or "Fastest", define comparator set, benchmark methodology, data period, and territory.' },
+  { title: "5. Scientific Claims Validation", desc: "Do not exaggerate scientific validity or present claims as universally accepted where informed scientific opinion is divided." },
+  { title: "6. Research / Survey Claims Attribution", desc: 'Explicitly mention source and date for "independent research" claims; retain full report and third-party permissions.' },
+  { title: "7. No Misleading Omissions or Hidden Limits", desc: 'Clearly disclose material limitations (stock, geography, eligibility, exclusions) for "Free", guarantee, or bait offers.' },
+  { title: "8. Disclaimer Hygiene & Legibility", desc: "Confirm disclaimer does not contradict the main claim; matches language, font, contrast, and AV hold-duration specs." },
+  { title: "9. Endorsements & Testimonials Due Diligence", desc: "Verify genuine current opinion, disclose material connections, and obtain written consent/verification from endorsers." },
+  { title: "10. Final Legal-Risk & Substantiation File", desc: "Archive claim matrix, evidence, approvals, scripts, T&Cs, and rapid modify/withdraw protocol for regulatory scrutiny." },
+];
+
+const SEED_TECH_MINIMUMS = [
+  { label: "AV Text Height:", value: "SD 14px · HD 26px · 4K 57px" },
+  { label: "Audio Speed:", value: "Max 6 syllables/sec" },
+  { label: "Print Font:", value: "≥7pt (≤50cc) · ≥9pt (≤100cc) · ≥10pt (>100cc)" },
+  { label: "Hoardings:", value: "2.6% height (≥100pt if ≥400 sq ft)" },
+];
+
 export async function seedDatabase(payload: Payload) {
   const existing = await payload.find({ collection: "chapters", limit: 1 });
-  if (existing.totalDocs > 0) return;
+  const existingTeam = await payload.find({ collection: "team-members", limit: 1 });
+  if (existingTeam.totalDocs === 0) {
+    for (const tm of SEED_TEAM) {
+      await payload.create({ collection: "team-members", data: tm });
+    }
+  }
+
+  const currentSettings = await payload.findGlobal({ slug: "site-settings" });
+  const needsExtendedSettings =
+    !currentSettings?.architectureLayers?.length ||
+    !currentSettings?.forewords?.length ||
+    !currentSettings?.checklistItems?.length;
+
+  if (existing.totalDocs > 0) {
+    if (needsExtendedSettings) {
+      await payload.updateGlobal({
+        slug: "site-settings",
+        data: {
+          architectureLayers: currentSettings?.architectureLayers?.length
+            ? currentSettings.architectureLayers
+            : SEED_ARCH_LAYERS,
+          forewords: currentSettings?.forewords?.length
+            ? currentSettings.forewords
+            : SEED_FOREWORDS,
+          checklistItems: currentSettings?.checklistItems?.length
+            ? currentSettings.checklistItems
+            : SEED_CHECKLIST,
+          technicalMinimums: currentSettings?.technicalMinimums?.length
+            ? currentSettings.technicalMinimums
+            : SEED_TECH_MINIMUMS,
+          directoryContributors:
+            currentSettings?.directoryContributors ||
+            "Prarthna Nachappa · Aman Nayar · Ranjul Malik · Jay Shah · Vishal Gupta",
+          directoryOffices:
+            currentSettings?.directoryOffices ||
+            "Offices: Ahmedabad · Bengaluru · Chennai · Delhi-NCR · Kolkata · Mumbai · Pune · Singapore",
+        },
+      });
+    }
+    return;
+  }
 
   payload.logger.info("Seeding AdLaw Compendium database...");
 
@@ -796,6 +972,14 @@ export async function seedDatabase(payload: Payload) {
           accent: false,
         },
       ],
+      architectureLayers: SEED_ARCH_LAYERS,
+      forewords: SEED_FOREWORDS,
+      directoryContributors:
+        "Prarthna Nachappa · Aman Nayar · Ranjul Malik · Jay Shah · Vishal Gupta",
+      directoryOffices:
+        "Offices: Ahmedabad · Bengaluru · Chennai · Delhi-NCR · Kolkata · Mumbai · Pune · Singapore",
+      checklistItems: SEED_CHECKLIST,
+      technicalMinimums: SEED_TECH_MINIMUMS,
     },
   });
 

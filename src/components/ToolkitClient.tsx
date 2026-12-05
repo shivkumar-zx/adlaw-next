@@ -1,19 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-
-const CHECKLIST_ITEMS = [
-  { id: 1, title: "1. Classification of Claim (Fact vs. Puffery)", desc: "Identify consumer takeaway; treat all objectively ascertainable performance, price, or efficacy claims as requiring substantiation." },
-  { id: 2, title: "2. Prepare Evidence Prior to Publication", desc: "Ensure supporting data exists BEFORE launch and matches exact product version, geography, and usage conditions." },
-  { id: 3, title: "3. Check Evidence Fit & Quality", desc: "Verify data is current, comparable, and statistically robust; avoid broad claims from weak or outdated studies." },
-  { id: 4, title: "4. Superlatives, Comparative & Ranking Claims", desc: 'For "Best", "No.1", or "Fastest", define comparator set, benchmark methodology, data period, and territory.' },
-  { id: 5, title: "5. Scientific Claims Validation", desc: "Do not exaggerate scientific validity or present claims as universally accepted where informed scientific opinion is divided." },
-  { id: 6, title: "6. Research / Survey Claims Attribution", desc: 'Explicitly mention source and date for "independent research" claims; retain full report and third-party permissions.' },
-  { id: 7, title: "7. No Misleading Omissions or Hidden Limits", desc: 'Clearly disclose material limitations (stock, geography, eligibility, exclusions) for "Free", guarantee, or bait offers.' },
-  { id: 8, title: "8. Disclaimer Hygiene & Legibility", desc: "Confirm disclaimer does not contradict the main claim; matches language, font, contrast, and AV hold-duration specs." },
-  { id: 9, title: "9. Endorsements & Testimonials Due Diligence", desc: "Verify genuine current opinion, disclose material connections, and obtain written consent/verification from endorsers." },
-  { id: 10, title: "10. Final Legal-Risk & Substantiation File", desc: "Archive claim matrix, evidence, approvals, scripts, T&Cs, and rapid modify/withdraw protocol for regulatory scrutiny." },
-];
+import type { ChecklistItemSetting, TechnicalMinimumSetting } from "@/lib/types";
 
 function countSyllables(word: string) {
   const w = word.toLowerCase().replace(/[^a-z]/g, "");
@@ -24,7 +12,13 @@ function countSyllables(word: string) {
   return matches ? matches.length : 1;
 }
 
-export function ToolkitClient() {
+export function ToolkitClient({
+  checklistItems,
+  technicalMinimums,
+}: {
+  checklistItems: ChecklistItemSetting[];
+  technicalMinimums: TechnicalMinimumSetting[];
+}) {
   const [checked, setChecked] = useState<number[]>([]);
   const [copied, setCopied] = useState(false);
   const [medium, setMedium] = useState<"av" | "audio" | "print" | "ooh">("av");
@@ -32,16 +26,18 @@ export function ToolkitClient() {
     "Mutual Fund investments are subject to market risks, read all scheme related documents carefully."
   );
 
-  const toggleItem = (id: number) => {
-    setChecked((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  const toggleItem = (idx: number) => {
+    setChecked((prev) => (prev.includes(idx) ? prev.filter((x) => x !== idx) : [...prev, idx]));
   };
 
-  const pct = Math.round((checked.length / CHECKLIST_ITEMS.length) * 100);
+  const pct = checklistItems.length
+    ? Math.round((checked.length / checklistItems.length) * 100)
+    : 0;
 
   const copySummary = async () => {
     const lines = [
-      `AdLaw Compendium — Ch 22 Substantiation Readiness: ${pct}% (${checked.length}/10)`,
-      ...CHECKLIST_ITEMS.map((i) => `${checked.includes(i.id) ? "[x]" : "[ ]"} ${i.title}`),
+      `AdLaw Compendium — Ch 22 Substantiation Readiness: ${pct}% (${checked.length}/${checklistItems.length})`,
+      ...checklistItems.map((item, idx) => `${checked.includes(idx) ? "[x]" : "[ ]"} ${item.title}`),
     ];
     await navigator.clipboard.writeText(lines.join("\n"));
     setCopied(true);
@@ -69,17 +65,17 @@ export function ToolkitClient() {
           Claims Substantiation &amp; Disclaimer Toolkit
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          Audit your upcoming campaign against ASCI &amp; CCPA&apos;s 10-point substantiation checklist and validate disclaimer hold durations and font minimums.
+          Audit your upcoming campaign against ASCI &amp; CCPA&apos;s {checklistItems.length}-point substantiation checklist and validate disclaimer hold durations and font minimums.
         </p>
       </div>
 
       <div className="grid lg:grid-cols-12 gap-6 items-start">
-        {/* Left: 10-Point Checklist */}
+        {/* Left: Claims Substantiation Checklist */}
         <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
             <div>
               <h2 className="font-serif font-bold text-xl text-navy">
-                10-Point Claims Substantiation Checklist
+                {checklistItems.length}-Point Claims Substantiation Checklist
               </h2>
               <p className="text-xs text-slate-500">Chapter 22, Part B &mdash; Pre-Release Campaign Audit</p>
             </div>
@@ -105,12 +101,12 @@ export function ToolkitClient() {
           </div>
 
           <div className="space-y-2.5">
-            {CHECKLIST_ITEMS.map((item) => {
-              const isChecked = checked.includes(item.id);
+            {checklistItems.map((item, idx) => {
+              const isChecked = checked.includes(idx);
               return (
                 <label
-                  key={item.id}
-                  onClick={() => toggleItem(item.id)}
+                  key={idx}
+                  onClick={() => toggleItem(idx)}
                   className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${
                     isChecked
                       ? "bg-teal-soft/50 border-teal/40"
@@ -226,18 +222,11 @@ export function ToolkitClient() {
               ASCI Technical Minimums
             </div>
             <div className="grid grid-cols-2 gap-2 text-slate-200">
-              <div>
-                <strong>AV Text Height:</strong> SD 14px &middot; HD 26px &middot; 4K 57px
-              </div>
-              <div>
-                <strong>Audio Speed:</strong> Max 6 syllables/sec
-              </div>
-              <div>
-                <strong>Print Font:</strong> &ge;7pt (&le;50cc) &middot; &ge;9pt (&le;100cc) &middot; &ge;10pt (&gt;100cc)
-              </div>
-              <div>
-                <strong>Hoardings:</strong> 2.6% height (&ge;100pt if &ge;400 sq ft)
-              </div>
+              {technicalMinimums.map((tm, idx) => (
+                <div key={idx}>
+                  <strong>{tm.label}</strong> {tm.value}
+                </div>
+              ))}
             </div>
           </div>
         </div>

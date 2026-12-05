@@ -7,6 +7,7 @@ import type {
   ForumThreadDoc,
   PollOptionDoc,
   SiteSettingsDoc,
+  TeamMemberDoc,
 } from "./types";
 
 export async function getPayloadClient() {
@@ -94,6 +95,16 @@ export async function getPollOptions(): Promise<PollOptionDoc[]> {
     limit: 20,
   });
   return res.docs as unknown as PollOptionDoc[];
+}
+
+export async function getTeamMembers(): Promise<TeamMemberDoc[]> {
+  const payload = await getPayloadClient();
+  const res = await payload.find({
+    collection: "team-members",
+    sort: "order",
+    limit: 50,
+  });
+  return res.docs as unknown as TeamMemberDoc[];
 }
 
 export async function getSiteSettings(): Promise<SiteSettingsDoc> {

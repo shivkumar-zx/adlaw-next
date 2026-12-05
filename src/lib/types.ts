@@ -9,6 +9,8 @@ export interface ChapterDoc {
   mandates?: { point: string }[] | null;
   penalties: string;
   illustration: string;
+  relatedCaseLaws?: (number | string | { id: number | string })[] | null;
+  relatedArticles?: (number | string | { id: number | string })[] | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
 }
@@ -23,6 +25,7 @@ export interface CaseLawDoc {
   penalty: string;
   holding: string;
   notes?: string | null;
+  linkedChapters?: (number | string | { id: number | string })[] | null;
   chapterNumbers?: unknown;
   seoTitle?: string | null;
   seoDescription?: string | null;
@@ -37,6 +40,7 @@ export interface ArticleDoc {
   category: string;
   publishedDate: string;
   readTime?: string | null;
+  relatedChapter?: number | string | { id: number | string } | null;
   linkedChapter?: number | null;
   featured?: boolean | null;
   likes?: number | null;
@@ -65,6 +69,49 @@ export interface PollOptionDoc {
   votes?: number | null;
 }
 
+export interface TeamMemberDoc {
+  id: number | string;
+  order?: number | null;
+  name: string;
+  organization: string;
+  role: string;
+  email?: string | null;
+  highlight?: boolean | null;
+  bioNote?: string | null;
+}
+
+export interface ArchitectureLayerSetting {
+  layerNumber: string;
+  title: string;
+  chapterRangeBadge: string;
+  subtitle: string;
+  badgeLabel: string;
+  detailTitle: string;
+  detailDescription: string;
+  exampleTrigger: string;
+  tags?: { label: string }[] | null;
+  chapterNumbers?: unknown;
+}
+
+export interface ForewordSetting {
+  initials: string;
+  name: string;
+  role: string;
+  accentColor?: "navy" | "teal" | null;
+  quote: string;
+  fullParagraphs?: { text: string }[] | null;
+}
+
+export interface ChecklistItemSetting {
+  title: string;
+  desc: string;
+}
+
+export interface TechnicalMinimumSetting {
+  label: string;
+  value: string;
+}
+
 export interface SiteSettingsDoc {
   heroBadge?: string | null;
   heroTitle?: string | null;
@@ -72,4 +119,10 @@ export interface SiteSettingsDoc {
   heroDescription?: string | null;
   pulseItems?: { highlight: string; summary: string; dotColor?: string | null }[] | null;
   metrics?: { label: string; value: string; subtext: string; accent?: boolean | null }[] | null;
+  architectureLayers?: ArchitectureLayerSetting[] | null;
+  forewords?: ForewordSetting[] | null;
+  directoryContributors?: string | null;
+  directoryOffices?: string | null;
+  checklistItems?: ChecklistItemSetting[] | null;
+  technicalMinimums?: TechnicalMinimumSetting[] | null;
 }

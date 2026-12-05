@@ -26,14 +26,22 @@ interface ChapterLite {
   title: string;
 }
 
+import type { TeamMemberDoc } from "@/lib/types";
+
 export function StakeholderHubClient({
   initialThreads,
   initialPoll,
   chapters,
+  teamMembers,
+  directoryContributors,
+  directoryOffices,
 }: {
   initialThreads: ForumThreadDoc[];
   initialPoll: PollOptionDoc[];
   chapters: ChapterLite[];
+  teamMembers: TeamMemberDoc[];
+  directoryContributors: string;
+  directoryOffices: string;
 }) {
   const [subtab, setSubtab] = useState<"forum" | "poll" | "directory">("forum");
   const [threads, setThreads] = useState<ForumThreadDoc[]>(initialThreads);
@@ -417,41 +425,38 @@ export function StakeholderHubClient({
       {subtab === "directory" && (
         <div className="space-y-6">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[
-              { name: "Tanu Banerjee", role: "Partner · Technology, Media & Telecom", email: "tanu.banerjee@khaitanco.com" },
-              { name: "Ishan Johri", role: "Partner · Technology, Media & Telecom", email: "ishan.johri@khaitanco.com" },
-              { name: "Akriti Sirsalewala", role: "Senior Associate · TMT", email: "akriti.sirsalewala@khaitanco.com" },
-              { name: "Sankalp Jain", role: "Associate · TMT", email: "sankalp.jain@khaitanco.com" },
-              { name: "Pulkit Khare", role: "Associate · TMT", email: "pulkit.khare@khaitanco.com" },
-            ].map((person) => (
-              <div key={person.email} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            {teamMembers.map((person) => (
+              <div
+                key={person.id}
+                className={`rounded-2xl border p-5 shadow-sm ${
+                  person.highlight
+                    ? "bg-teal-soft border-teal/20"
+                    : "bg-white border-slate-200"
+                }`}
+              >
                 <div className="font-serif font-bold text-lg text-navy">{person.name}</div>
                 <div className="text-xs font-semibold text-teal">{person.role}</div>
-                <div className="text-xs text-slate-500 mt-1">Khaitan &amp; Co</div>
-                <div className="mt-3 text-xs text-navy font-medium">{person.email}</div>
+                {!person.highlight && (
+                  <div className="text-xs text-slate-500 mt-1">{person.organization}</div>
+                )}
+                {person.bioNote ? (
+                  <div className="text-xs text-slate-600 mt-2">{person.bioNote}</div>
+                ) : (
+                  person.email && (
+                    <div className="mt-3 text-xs text-navy font-medium">{person.email}</div>
+                  )
+                )}
               </div>
             ))}
-            <div className="bg-teal-soft rounded-2xl border border-teal/20 p-5 shadow-sm">
-              <div className="font-serif font-bold text-lg text-navy">ASCI Secretariat &amp; Advisory</div>
-              <div className="text-xs font-semibold text-teal">Self-Regulation &amp; Pre-Production Review</div>
-              <div className="text-xs text-slate-600 mt-2">
-                File consumer complaints or seek ASCI pre-production ad advisory services at{" "}
-                <strong>www.ascionline.in</strong>.
-              </div>
-            </div>
           </div>
           <div className="bg-navy text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="text-xs uppercase tracking-widest text-amber-300 font-bold">
                 Other Contributors
               </div>
-              <div className="text-sm text-slate-200 mt-1">
-                Prarthna Nachappa &middot; Aman Nayar &middot; Ranjul Malik &middot; Jay Shah &middot; Vishal Gupta
-              </div>
+              <div className="text-sm text-slate-200 mt-1">{directoryContributors}</div>
             </div>
-            <div className="text-xs text-slate-300">
-              Offices: Ahmedabad &middot; Bengaluru &middot; Chennai &middot; Delhi-NCR &middot; Kolkata &middot; Mumbai &middot; Pune &middot; Singapore
-            </div>
+            <div className="text-xs text-slate-300">{directoryOffices}</div>
           </div>
         </div>
       )}

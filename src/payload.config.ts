@@ -14,6 +14,7 @@ import { Articles } from "./collections/Articles";
 import { ForumThreads } from "./collections/ForumThreads";
 import { PollOptions } from "./collections/PollOptions";
 import { FeedbackSubmissions } from "./collections/FeedbackSubmissions";
+import { TeamMembers } from "./collections/TeamMembers";
 import { SiteSettings } from "./globals/SiteSettings";
 import { seedDatabase } from "./seed";
 
@@ -48,6 +49,7 @@ export default buildConfig({
     ForumThreads,
     PollOptions,
     FeedbackSubmissions,
+    TeamMembers,
     Media,
     Users,
   ],
