@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import type {
@@ -14,7 +15,7 @@ export async function getPayloadClient() {
   return getPayload({ config });
 }
 
-export async function getAllChapters(): Promise<ChapterDoc[]> {
+export const getAllChapters = cache(async (): Promise<ChapterDoc[]> => {
   const payload = await getPayloadClient();
   const res = await payload.find({
     collection: "chapters",
@@ -22,7 +23,7 @@ export async function getAllChapters(): Promise<ChapterDoc[]> {
     limit: 100,
   });
   return res.docs as unknown as ChapterDoc[];
-}
+});
 
 export async function getChapterBySlug(slug: string): Promise<ChapterDoc | null> {
   const payload = await getPayloadClient();
@@ -35,7 +36,7 @@ export async function getChapterBySlug(slug: string): Promise<ChapterDoc | null>
   return (res.docs[0] as unknown as ChapterDoc) || null;
 }
 
-export async function getAllCaseLaws(): Promise<CaseLawDoc[]> {
+export const getAllCaseLaws = cache(async (): Promise<CaseLawDoc[]> => {
   const payload = await getPayloadClient();
   const res = await payload.find({
     collection: "case-laws",
@@ -43,7 +44,7 @@ export async function getAllCaseLaws(): Promise<CaseLawDoc[]> {
     limit: 200,
   });
   return res.docs as unknown as CaseLawDoc[];
-}
+});
 
 export async function getCaseLawBySlug(slug: string): Promise<CaseLawDoc | null> {
   const payload = await getPayloadClient();
@@ -56,7 +57,7 @@ export async function getCaseLawBySlug(slug: string): Promise<CaseLawDoc | null>
   return (res.docs[0] as unknown as CaseLawDoc) || null;
 }
 
-export async function getAllArticles(): Promise<ArticleDoc[]> {
+export const getAllArticles = cache(async (): Promise<ArticleDoc[]> => {
   const payload = await getPayloadClient();
   const res = await payload.find({
     collection: "articles",
@@ -65,7 +66,7 @@ export async function getAllArticles(): Promise<ArticleDoc[]> {
     depth: 1,
   });
   return res.docs as unknown as ArticleDoc[];
-}
+});
 
 export async function getArticleBySlug(slug: string): Promise<ArticleDoc | null> {
   const payload = await getPayloadClient();
@@ -115,11 +116,11 @@ export async function getTeamMembers(): Promise<TeamMemberDoc[]> {
   return res.docs as unknown as TeamMemberDoc[];
 }
 
-export async function getSiteSettings(): Promise<SiteSettingsDoc> {
+export const getSiteSettings = cache(async (): Promise<SiteSettingsDoc> => {
   const payload = await getPayloadClient();
   const res = await payload.findGlobal({
     slug: "site-settings",
     depth: 1,
   });
   return res as unknown as SiteSettingsDoc;
-}
+});

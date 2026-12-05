@@ -21,11 +21,16 @@ import { seedDatabase } from "./seed";
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
-const dbUri =
+const rawDbUri =
   process.env.DATABASE_URI ||
   process.env.POSTGRES_URL ||
   process.env.DATABASE_URL ||
   "file:./adlaw.db";
+const dbUri =
+  process.env.NODE_ENV === "production" &&
+  rawDbUri.includes(".pooler.supabase.com:5432/")
+    ? rawDbUri.replace(".pooler.supabase.com:5432/", ".pooler.supabase.com:6543/")
+    : rawDbUri;
 const isPostgres =
   dbUri.startsWith("postgres://") || dbUri.startsWith("postgresql://");
 
@@ -64,6 +69,9 @@ export default buildConfig({
         push: true,
         pool: {
           connectionString: dbUri,
+          max: 2,
+          idleTimeoutMillis: 5000,
+          connectionTimeoutMillis: 10000,
         },
       })
     : sqliteAdapter({
