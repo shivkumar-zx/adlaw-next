@@ -12,7 +12,15 @@ export interface SearchableItem {
   searchText: string;
 }
 
-export function Navbar({ searchItems }: { searchItems: SearchableItem[] }) {
+export function Navbar({
+  searchItems,
+  siteTitle,
+  siteSubtitle,
+}: {
+  searchItems: SearchableItem[];
+  siteTitle?: string | null;
+  siteSubtitle?: string | null;
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -64,10 +72,10 @@ export function Navbar({ searchItems }: { searchItems: SearchableItem[] }) {
               </div>
               <div className="leading-tight whitespace-nowrap">
                 <div className="font-serif font-bold text-sm sm:text-base xl:text-lg tracking-tight text-white group-hover:text-amber-300 transition-colors">
-                  The AdLaw Compendium
+                  {siteTitle || "The AdLaw Compendium"}
                 </div>
                 <div className="text-[10px] uppercase tracking-widest text-slate-300 font-medium">
-                  ASCI &times; Khaitan &amp; Co &middot; Digital Edition
+                  {siteSubtitle || "ASCI × Khaitan & Co · Digital Edition"}
                 </div>
               </div>
             </Link>

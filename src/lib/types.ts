@@ -138,4 +138,7 @@ export interface SiteSettingsDoc {
   technicalMinimums?: TechnicalMinimumSetting[] | null;
   ogImage?: MediaDoc | number | string | null;
   footerDisclaimer?: string | null;
+  siteTitle?: string | null;
+  siteSubtitle?: string | null;
+  pollQuestion?: string | null;
 }

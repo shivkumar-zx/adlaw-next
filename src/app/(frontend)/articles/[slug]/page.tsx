@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import type { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical";
 import { getAllChapters, getArticleBySlug } from "@/lib/payload";
+import { ArticleActionsClient } from "@/components/ArticleActionsClient";
 import type { MediaDoc } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -126,19 +127,11 @@ export default async function ArticleDetailPage({ params }: Props) {
             </div>
           )}
 
-          {art.comments && art.comments.length > 0 && (
-            <div className="pt-6 border-t border-slate-200 space-y-3">
-              <h2 className="font-serif font-bold text-lg text-navy">
-                Reader Commentary ({art.comments.length})
-              </h2>
-              {art.comments.map((c, idx) => (
-                <div key={idx} className="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
-                  <div className="text-xs font-bold text-navy mb-1">{c.author}</div>
-                  <div className="text-sm text-slate-600">{c.text}</div>
-                </div>
-              ))}
-            </div>
-          )}
+          <ArticleActionsClient
+            articleId={art.id}
+            initialLikes={art.likes || 0}
+            initialComments={art.comments || []}
+          />
         </div>
       </article>
     </div>

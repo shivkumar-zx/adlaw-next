@@ -197,6 +197,24 @@ export const SiteSettings: GlobalConfig = {
           label: "SEO & Footer",
           fields: [
             {
+              name: "siteTitle",
+              type: "text",
+              defaultValue: "The AdLaw Compendium",
+              label: "Navbar & Footer Brand Title",
+            },
+            {
+              name: "siteSubtitle",
+              type: "text",
+              defaultValue: "ASCI × Khaitan & Co · Digital Edition",
+              label: "Navbar Subtitle",
+            },
+            {
+              name: "pollQuestion",
+              type: "text",
+              defaultValue: "Which regulatory area creates the biggest compliance friction in 2026?",
+              label: "Stakeholder Hub Poll Question",
+            },
+            {
               name: "ogImage",
               type: "upload",
               relationTo: "media",

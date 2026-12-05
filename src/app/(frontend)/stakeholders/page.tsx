@@ -39,6 +39,10 @@ export default async function StakeholdersPage() {
         settings.directoryOffices ||
         "Offices: Ahmedabad · Bengaluru · Chennai · Delhi-NCR · Kolkata · Mumbai · Pune · Singapore"
       }
+      pollQuestion={
+        settings.pollQuestion ||
+        "Which regulatory area creates the biggest compliance friction in 2026?"
+      }
     />
   );
 }

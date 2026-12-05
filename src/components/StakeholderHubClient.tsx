@@ -35,6 +35,7 @@ export function StakeholderHubClient({
   teamMembers,
   directoryContributors,
   directoryOffices,
+  pollQuestion,
 }: {
   initialThreads: ForumThreadDoc[];
   initialPoll: PollOptionDoc[];
@@ -42,11 +43,15 @@ export function StakeholderHubClient({
   teamMembers: TeamMemberDoc[];
   directoryContributors: string;
   directoryOffices: string;
+  pollQuestion: string;
 }) {
   const [subtab, setSubtab] = useState<"forum" | "poll" | "directory">("forum");
   const [threads, setThreads] = useState<ForumThreadDoc[]>(initialThreads);
   const [poll, setPoll] = useState<PollOptionDoc[]>(initialPoll);
   const [votedId, setVotedId] = useState<number | string | null>(null);
+  const [replyOpenId, setReplyOpenId] = useState<number | string | null>(null);
+  const [replyAuthor, setReplyAuthor] = useState("");
+  const [replyText, setReplyText] = useState("");
 
   // Forum form
   const [persona, setPersona] = useState("Brand/Advertiser");
@@ -95,6 +100,32 @@ export function StakeholderHubClient({
       }
     } finally {
       setPosting(false);
+    }
+  }
+
+  async function submitReply(e: React.FormEvent, threadId: number | string) {
+    e.preventDefault();
+    if (!replyAuthor.trim() || !replyText.trim()) return;
+    const res = await fetch("/api/engage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "reply_forum",
+        threadId,
+        author: replyAuthor,
+        text: replyText,
+      }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.replies)) {
+        setThreads(
+          threads.map((t) => (t.id === threadId ? { ...t, replies: data.replies } : t))
+        );
+      }
+      setReplyOpenId(null);
+      setReplyAuthor("");
+      setReplyText("");
     }
   }
 
@@ -322,6 +353,46 @@ export function StakeholderHubClient({
                       ))}
                     </div>
                   )}
+
+                  <div className="pt-1">
+                    <button
+                      onClick={() =>
+                        setReplyOpenId(replyOpenId === t.id ? null : t.id)
+                      }
+                      className="text-xs font-semibold text-teal hover:underline cursor-pointer"
+                    >
+                      {replyOpenId === t.id ? "Cancel Reply" : "+ Reply to Thread"}
+                    </button>
+                    {replyOpenId === t.id && (
+                      <form
+                        onSubmit={(e) => submitReply(e, t.id)}
+                        className="mt-2 grid sm:grid-cols-3 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200"
+                      >
+                        <input
+                          required
+                          value={replyAuthor}
+                          onChange={(e) => setReplyAuthor(e.target.value)}
+                          placeholder="Your Name / Role"
+                          className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                        />
+                        <input
+                          required
+                          value={replyText}
+                          onChange={(e) => setReplyText(e.target.value)}
+                          placeholder="Write your reply..."
+                          className="sm:col-span-2 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                        />
+                        <div className="sm:col-span-3 flex justify-end">
+                          <button
+                            type="submit"
+                            className="px-3.5 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold cursor-pointer"
+                          >
+                            Post Reply
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  </div>
                 </div>
               );
             })}
@@ -337,7 +408,7 @@ export function StakeholderHubClient({
               Live Community Poll
             </span>
             <h2 className="font-serif font-bold text-xl text-navy mt-1 mb-4">
-              Which regulatory area creates the biggest compliance friction in 2026?
+              {pollQuestion}
             </h2>
             <div className="space-y-3">
               {poll.map((p) => {

@@ -89,9 +89,16 @@ export default async function FrontendLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${jakarta.variable}`}>
       <body className="min-h-screen flex flex-col antialiased selection:bg-ambercta/20 selection:text-navy">
-        <Navbar searchItems={searchItems} />
+        <Navbar
+          searchItems={searchItems}
+          siteTitle={settings.siteTitle}
+          siteSubtitle={settings.siteSubtitle}
+        />
         <main className="flex-1 w-full">{children}</main>
-        <Footer disclaimer={settings.footerDisclaimer} />
+        <Footer
+          disclaimer={settings.footerDisclaimer}
+          siteTitle={settings.siteTitle}
+        />
       </body>
     </html>
   );
